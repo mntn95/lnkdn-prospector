@@ -1,73 +1,51 @@
-# React + TypeScript + Vite
+# lnkdn-prospector
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+![lnkdn-prospector Screenshot](./public/readme_pic.png)
 
-Currently, two official plugins are available:
+A futuristic job prospecting tool that aggregates and displays job listings from external APIs in a sleek, cyberpunk-themed single-page application.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Overview
 
-## React Compiler
+lnkdn-prospector is an internal tool designed to simplify job prospecting by aggregating job listings from external APIs and presenting them in an intuitive, searchable interface. Built with a futuristic robotic matrix aesthetic, the application features server-side search and pagination for efficient browsing of large job datasets.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Status**: Stable
 
-## Expanding the ESLint configuration
+**Future Plans**:
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Add database persistence
+- Integrate additional job APIs
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Features
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Job Listings**: Browse job offers with detailed information including title, salary, description, and tags
+- **Search Bar**: Real-time search functionality with debounced queries across job titles, descriptions, and tags
+- **Pagination**: Efficient server-side pagination for navigating through large job datasets
+- **Futuristic UI**: Cyberpunk-inspired design with neon accents and matrix-style visual elements
+- **Responsive Design**: Mobile-first responsive layout that works across all device sizes
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Tech Stack
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Frontend
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- React 19 with TypeScript
+- Vite (build tool)
+- TanStack Query (server state management)
+- Tailwind CSS (styling)
+- Shadcn UI (component library)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Backend
+
+- Node.js with Express.js
+- TypeScript
+- In-memory caching
+
+## Configuration
+
+The application requires environment variables for the external API:
+
+- `EXTERNAL_API_URL`: Base URL of the external job listings API
+- `EXTERNAL_API_TOKEN`: Authentication token for the external API
+
+## License
+
+Public Domain

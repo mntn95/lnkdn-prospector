@@ -28,3 +28,9 @@ export interface SearchProps {
   onClear?: () => void;
   isLoading?: boolean;
 }
+
+export interface JobsQueryParams {
+  page?: number;
+  pageSize?: number;
+  search?: string;
+}

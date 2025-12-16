@@ -1,4 +1,4 @@
-import { Job } from "../types/job.types";
+import type { Job } from "../types/job";
 
 const EXTERNAL_API_URL = process.env.EXTERNAL_API_URL;
 const EXTERNAL_API_TOKEN = process.env.EXTERNAL_API_TOKEN;

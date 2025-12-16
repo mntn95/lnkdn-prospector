@@ -1,26 +1,28 @@
-import { Job, JobsResponse, JobsQueryParams } from "../types/job.types";
+import type { Job, JobsResponse, JobsQueryParams } from "../types/job";
 import { fetchJobsFromExternalAPI } from "../utils/api-client";
 
 class JobsService {
   private cache: Job[] | null = null;
   private lastFetchTime: number = 0;
-  private readonly CACHE_TTL = 5 * 60 * 1000; // 5 minutes in milliseconds
+  // Cache never expires - data is fetched only once on first load
+  // To refresh data, restart the server or call clearCache()
+  private readonly CACHE_TTL = Infinity; // Never expire cache
 
   /**
    * Get all jobs, using cache if available and fresh
    */
   private async getAllJobs(): Promise<Job[]> {
-    const now = Date.now();
-
-    // Return cached data if it exists and is fresh
-    if (this.cache && now - this.lastFetchTime < this.CACHE_TTL) {
+    // Return cached data if it exists (cache never expires with Infinity TTL)
+    if (this.cache) {
       return this.cache;
     }
 
-    // Fetch fresh data from external API
+    // Fetch fresh data from external API only if cache is empty (first load)
     try {
+      console.log("Fetching jobs from external API (first load only)...");
       this.cache = await fetchJobsFromExternalAPI();
-      this.lastFetchTime = now;
+      this.lastFetchTime = Date.now();
+      console.log(`Successfully cached ${this.cache.length} jobs`);
       return this.cache;
     } catch (error) {
       // If fetch fails but we have cached data, return it
@@ -94,4 +96,3 @@ class JobsService {
 }
 
 export const jobsService = new JobsService();
-

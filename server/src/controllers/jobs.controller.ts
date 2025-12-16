@@ -1,11 +1,8 @@
 import { Request, Response } from "express";
 import { jobsService } from "../services/jobs.service";
-import { JobsQueryParams } from "../types/job.types";
+import type { JobsQueryParams } from "../types/job";
 
-export const getJobs = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
+export const getJobs = async (req: Request, res: Response): Promise<void> => {
   try {
     // Parse query parameters
     const page = req.query.page
@@ -48,4 +45,3 @@ export const getJobs = async (
     });
   }
 };
-

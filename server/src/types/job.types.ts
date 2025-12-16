@@ -21,4 +21,3 @@ export interface JobsQueryParams {
   pageSize?: number;
   search?: string;
 }
-
